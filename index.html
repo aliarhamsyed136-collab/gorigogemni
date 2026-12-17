@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gorilla Bites — Fresh Grocery &amp; Daily Essentials</title>
+  <style>
+    /* Vibrant Krave Mart & Foodpanda-inspired fresh grocery palette */
+    :root {
+      --bg: #fffdf8;
+      --surface: #ffffff;
+      --cream: #fff7e6;
+      --soft: #f3f7f2;
+      --ink: #18221b;
+      --muted: #5c6b60;
+      --brand: #16a34a;
+      --brand-dark: #15803d;
+      --brand-soft: #dcfce7;
+      --brand-border: #86efac;
+      --citrus: #f97316;
+      --citrus-dark: #ea580c;
+      --citrus-soft: #ffedd5;
+      --amber: #f59e0b;
+      --border: #e6ebe5;
+      --err: #dc2626;
+      --shadow: 0 8px 24px rgba(24, 34, 27, 0.06);
+      --shadow-hover: 0 12px 28px rgba(22, 163, 74, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(24, 34, 27, 0.04);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #22c55e);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--citrus-dark);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .loc-btn {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid #fed7aa;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .loc-btn:hover {
+      background: var(--citrus-soft);
+      border-color: var(--citrus);
+    }
+
+    .loc-btn span.area {
+      color: var(--brand-dark);
+      font-weight: 800;
+    }
+
+    .cart-top-btn {
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .cart-top-btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .cart-top-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cart-badge {
+      background: var(--citrus);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    /* Multi-Mode Switcher */
+    .mode-bar-wrap {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .mode-switcher {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(24, 34, 27, 0.04);
+    }
+
+    .mode-switcher::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-btn {
+      flex: 1 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .mode-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+    }
+
+    /* Flash Deal Banner */
+    .flash-wrap {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .flash-banner {
+      background: linear-gradient(90deg, var(--citrus) 0%, #fb923c 55%, var(--amber) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.22);
+    }
+
+    .flash-pill {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .flash-code {
+      background: #ffffff;
+      color: var(--citrus-dark);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    /* Hero & Search */
+    .hero {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, var(--cream) 55%, #ecfdf5 130%);
+      color: var(--ink);
+      border: 1px solid #fde68a;
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    .hero-card strong {
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--brand-border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 6px;
+      border-radius: 14px;
+      max-width: 760px;
+      box-shadow: 0 4px 12px rgba(24, 34, 27, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-row:focus-within {
+      border-color: var(--brand);
+    }
+
+    .search-row input {
+      flex: 1 1 220px;
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-row select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Section Header */
+    .section-head {
+      max-width: 1200px;
+      margin: 22px auto 14px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-head small {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Grocery Product Grid */
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-visual {
+      position: relative;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--citrus);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25);
+    }
+
+    .eta-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .product-body {
+      padding: 13px 14px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .product-unit {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-now {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-old {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    /* Floating Cart Bar */
+    .floating-cart {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--brand);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.32);
+      cursor: pointer;
+      z-index: 45;
+      font-weight: 800;
+    }
+
+    .floating-cart.show {
+      display: flex;
+    }
+
+    /* Drawers & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 27, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .backdrop.center {
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: -8px 0 30px rgba(24, 34, 27, 0.12);
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .close-btn {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--citrus-soft);
+      color: var(--citrus-dark);
+      border-color: var(--citrus);
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cart-emoji {
+      font-size: 1.6rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cart-item h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cart-item p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Checkout Form */
+    .form-card {
+      background: var(--cream);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-card h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .input-field,
+    .promo-row input,
+    .area-list button,
+    select.pay-select {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .input-field {
+      width: 100%;
+    }
+
+    .input-field:focus,
+    .promo-row input:focus,
+    select.pay-select:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .promo-btn {
+      background: var(--citrus);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .promo-btn:hover {
+      background: var(--citrus-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+    }
+
+    .primary-btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .area-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .area-list button {
+      background: var(--soft);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .area-list button:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .area-list button.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin: 4px 0;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .status-ok {
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 16px;
+      color: var(--brand-dark);
+    }
+
+    .form-error {
+      color: var(--err);
+      background: #fef2f2;
+      border-left: 3px solid var(--err);
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .step {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .step.done {
+      opacity: 1;
+      border-color: var(--brand-border);
+      background: var(--brand-soft);
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="resetFilters()" title="Back to All Mart">
+        <div class="brand-icon">🦍</div>
+        <div>
+          <span>Gorilla Bites</span>
+          <span class="brand-sub">Fresh Mart · Karachi</span>
+        </div>
+      </div>
+
+      <button type="button" class="loc-btn" onclick="openAreaModal()">
+        <span>📍</span>
+        <span>Deliver to: <span class="area" id="currentAreaLabel">North Karachi, Sector 11-A</span></span>
+      </button>
+
+      <button type="button" class="cart-top-btn" onclick="openCart()">
+        <span>🛒 Cart</span>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Multi-Mode Switcher -->
+  <nav class="mode-bar-wrap" aria-label="Grocery Modes">
+    <div class="mode-switcher">
+      <button type="button" class="mode-btn active" id="modeBtn-all" onclick="setMode('all')">
+        <span>🛒</span><span>All Mart</span>
+      </button>
+      <button type="button" class="mode-btn" id="modeBtn-dairy" onclick="setMode('dairy')">
+        <span>🥛</span><span>Fresh Dairy</span>
+      </button>
+      <button type="button" class="mode-btn" id="modeBtn-produce" onclick="setMode('produce')">
+        <span>🍅</span><span>Fruits &amp; Veggies</span>
+      </button>
+      <button type="button" class="mode-btn" id="modeBtn-snacks" onclick="setMode('snacks')">
+        <span>🥤</span><span>Snacks &amp; Drinks</span>
+      </button>
+      <button type="button" class="mode-btn" id="modeBtn-pantry" onclick="setMode('pantry')">
+        <span>🌾</span><span>Pantry Staples</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Flash Deal Banner -->
+  <div class="flash-wrap">
+    <div class="flash-banner">
+      <div>
+        <span class="flash-pill">⚡ FLASH DEALS</span>
+        <span style="margin-left:8px;">Express 15–25 min grocery delivery across North Karachi!</span>
+      </div>
+      <div>Use code <span class="flash-code">GORILLA200</span> · Rs. 200 OFF on Rs. 600+</div>
+    </div>
+  </div>
+
+  <!-- Hero & Instant Search -->
+  <section class="hero">
+    <div class="hero-card">
+      <h1 id="heroTitle">Gorilla Bites — Fresh Groceries &amp; Daily Essentials</h1>
+      <p id="heroSubtitle">Shop farm-fresh dairy, crisp produce, snacks, beverages, and kitchen staples at mart prices. Free voucher <strong>GORILLA200</strong> gives Rs. 200 off orders above Rs. 600.</p>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="Search Olpers milk, eggs, tomatoes, Tapal tea, Lays, Rooh Afza..." oninput="renderProducts()" />
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Heading -->
+  <div class="section-head">
+    <h2 id="sectionTitle">All Mart Essentials</h2>
+    <small id="resultCount"></small>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="grid" id="productGrid"></main>
+
+  <!-- Floating Quick Cart Bar -->
+  <div class="floating-cart" id="floatingCart" onclick="openCart()">
+    <div><span id="floatCount">0</span> item(s) in cart</div>
+    <div>Checkout · Rs. <span id="floatTotal">0</span> →</div>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div class="backdrop" id="cartBackdrop" onclick="closeBackdrop(event, 'cartBackdrop')">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 style="font-size:1.2rem;font-weight:800;">Your Gorilla Bites Cart</h3>
+        <button type="button" class="close-btn" onclick="closeModal('cartBackdrop')" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <!-- Customer Details Form -->
+      <div class="form-card">
+        <h4>Delivery Contact &amp; Address</h4>
+        <div>
+          <label class="field-label" for="custName">Full Name *</label>
+          <input class="input-field" id="custName" type="text" placeholder="e.g. Arham Ali" />
+        </div>
+        <div>
+          <label class="field-label" for="custPhone">Mobile / WhatsApp Number *</label>
+          <input class="input-field" id="custPhone" type="tel" placeholder="03XX-XXXXXXX" maxlength="15" />
+        </div>
+        <div>
+          <label class="field-label" for="custAddress">Complete House / Street / Landmark *</label>
+          <input class="input-field" id="custAddress" type="text" placeholder="House #, Street / Block, Near landmark..." />
+        </div>
+        <div>
+          <label class="field-label" for="custNotes">Rider Notes (Optional)</label>
+          <input class="input-field" id="custNotes" type="text" placeholder="e.g. Call on arrival, bring fresh batch..." />
+        </div>
+        <div class="form-error" id="formError"></div>
+      </div>
+
+      <!-- Promo Code -->
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Promo code (try GORILLA200)" />
+        <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+      </div>
+      <div class="status-ok" id="promoMsg"></div>
+
+      <!-- Payment Method -->
+      <div>
+        <label class="field-label" for="paymentMethod">Payment Method</label>
+        <select class="pay-select" id="paymentMethod" style="width:100%;">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="SadaPay / NayaPay">SadaPay / NayaPay</option>
+          <option value="EasyPaisa / JazzCash">EasyPaisa / JazzCash</option>
+        </select>
+      </div>
+
+      <div id="cartSummary"></div>
+      <button type="button" class="primary-btn" onclick="placeOrder()">Place Grocery Order</button>
+    </div>
+  </div>
+
+  <!-- Karachi Area Selector Modal -->
+  <div class="backdrop center" id="areaBackdrop" onclick="closeBackdrop(event, 'areaBackdrop')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 style="font-weight:800;">Select Delivery Area (Karachi)</h3>
+        <button type="button" class="close-btn" onclick="closeModal('areaBackdrop')" aria-label="Close area selector">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">Choose where Gorilla Bites should deliver your groceries:</p>
+      <div class="area-list" id="areaList"></div>
+    </div>
+  </div>
+
+  <!-- Simulated Live Order Tracker Modal -->
+  <div class="backdrop center" id="trackBackdrop" onclick="closeBackdrop(event, 'trackBackdrop')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 style="font-weight:800;">🦍 Live Order Tracker</h3>
+        <button type="button" class="close-btn" onclick="closeModal('trackBackdrop')" aria-label="Close order tracker">✕</button>
+      </div>
+      <div id="trackOrderInfo" style="font-size:0.88rem;color:var(--ink);background:var(--cream);border:1px solid #fde68a;padding:11px 13px;border-radius:10px;margin-bottom:12px;"></div>
+      <div class="step done" id="step1">1. Order confirmed by Gorilla Bites Mart</div>
+      <div class="step" id="step2">2. Packing your fresh groceries</div>
+      <div class="step" id="step3">3. Rider dispatched to <span class="track-area"></span></div>
+      <div class="step" id="step4">4. Delivered — thank you for shopping!</div>
+    </div>
+  </div>
+
+  <script>
+    const AREAS = [
+      "North Karachi, Sector 11-A",
+      "North Karachi, Sector 11-B",
+      "North Nazimabad",
+      "Gulshan-e-Iqbal",
+      "F.B. Area",
+      "DHA Phase 6"
+    ];
+
+    const MODE_META = {
+      all: {
+        title: "Gorilla Bites — Fresh Groceries & Daily Essentials",
+        heading: "All Mart Essentials"
+      },
+      dairy: {
+        title: "Gorilla Bites — Fresh Dairy & Bakery",
+        heading: "Fresh Dairy, Eggs & Bread"
+      },
+      produce: {
+        title: "Gorilla Bites — Fruits & Vegetables",
+        heading: "Farm-Fresh Fruits & Veggies"
+      },
+      snacks: {
+        title: "Gorilla Bites — Snacks & Drinks",
+        heading: "Crispy Snacks & Chilled Drinks"
+      },
+      pantry: {
+        title: "Gorilla Bites — Pantry Staples",
+        heading: "Tea, Masala, Daal & Essentials"
+      }
+    };
+
+    const PRODUCTS = [
+      { id: "p1", mode: "dairy", category: "Fresh Dairy", name: "Olpers Full Cream Milk", unit: "1 Litre Tetra Pack", price: 330, oldPrice: 360, discount: 8, emoji: "🥛", bg: "linear-gradient(135deg, #e0f2fe, #f0fdf4)", eta: "15 min" },
+      { id: "p2", mode: "dairy", category: "Fresh Dairy", name: "Fresh Dahi (Set Yogurt)", unit: "500g Tub", price: 210, oldPrice: 240, discount: 13, emoji: "🥣", bg: "linear-gradient(135deg, #fef9c3, #f0fdf4)", eta: "15 min" },
+      { id: "p3", mode: "dairy", category: "Fresh Dairy", name: "Farm Fresh Eggs", unit: "1 Dozen (12 pcs)", price: 340, oldPrice: 390, discount: 13, emoji: "🥚", bg: "linear-gradient(135deg, #ffedd5, #fffdf8)", eta: "15 min" },
+      { id: "p4", mode: "dairy", category: "Fresh Dairy", name: "Milky Bread (Large)", unit: "Fresh Bakery Loaf", price: 210, oldPrice: 230, discount: 9, emoji: "🍞", bg: "linear-gradient(135deg, #fef3c7, #ffedd5)", eta: "15 min" },
+      { id: "p5", mode: "produce", category: "Fruits & Veggies", name: "Fresh Red Tomatoes", unit: "1 kg", price: 150, oldPrice: 190, discount: 21, emoji: "🍅", bg: "linear-gradient(135deg, #fee2e2, #ffedd5)", eta: "20 min" },
+      { id: "p6", mode: "produce", category: "Fruits & Veggies", name: "Red Onions (Piyaz)", unit: "1 kg", price: 140, oldPrice: 170, discount: 18, emoji: "🧅", bg: "linear-gradient(135deg, #fae8ff, #fff7ed)", eta: "20 min" },
+      { id: "p7", mode: "produce", category: "Fruits & Veggies", name: "Fresh Sindh Bananas", unit: "1 Dozen (12 pcs)", price: 220, oldPrice: 260, discount: 15, emoji: "🍌", bg: "linear-gradient(135deg, #fef9c3, #ecfccb)", eta: "20 min" },
+      { id: "p8", mode: "snacks", category: "Snacks & Drinks", name: "Flaming Hot Cheetos", unit: "Large Pack (180g)", price: 420, oldPrice: 495, discount: 15, emoji: "🔥", bg: "linear-gradient(135deg, #ffedd5, #fee2e2)", eta: "15 min" },
+      { id: "p9", mode: "snacks", category: "Snacks & Drinks", name: "Lays Masala & Salted Chips", unit: "Family Pack", price: 180, oldPrice: 210, discount: 14, emoji: "🥔", bg: "linear-gradient(135deg, #fef3c7, #ecfccb)", eta: "15 min" },
+      { id: "p10", mode: "snacks", category: "Snacks & Drinks", name: "Hamdard Rooh Afza", unit: "800ml Bottle", price: 440, oldPrice: 510, discount: 14, emoji: "🥤", bg: "linear-gradient(135deg, #ffe4e6, #ffedd5)", eta: "15 min" },
+      { id: "p11", mode: "pantry", category: "Pantry Staples", name: "Tapal Danedar Tea", unit: "450g Pouch", price: 890, oldPrice: 1020, discount: 13, emoji: "🍵", bg: "linear-gradient(135deg, #dcfce7, #fef3c7)", eta: "20 min" },
+      { id: "p12", mode: "pantry", category: "Pantry Staples", name: "National Karahi Masala", unit: "50g Box", price: 130, oldPrice: 150, discount: 13, emoji: "🌶️", bg: "linear-gradient(135deg, #fee2e2, #fef3c7)", eta: "20 min" },
+      { id: "p13", mode: "pantry", category: "Pantry Staples", name: "Daal Chana (Split Chickpeas)", unit: "1 kg Pack", price: 360, oldPrice: 410, discount: 12, emoji: "🌾", bg: "linear-gradient(135deg, #fef9c3, #f3f7f2)", eta: "20 min" }
+    ];
+
+    const DELIVERY_FEE = 80;
+    let currentMode = "all";
+    let selectedArea = AREAS[0];
+    let cart = [];
+    let discount = 0;
+    let appliedCode = "";
+    let trackTimers = [];
+
+    function init() {
+      renderAreaList();
+      renderProducts();
+      updateCartUI();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      Object.keys(MODE_META).forEach(m => {
+        document.getElementById(`modeBtn-${m}`).classList.toggle("active", m === mode);
+      });
+      document.getElementById("heroTitle").textContent = MODE_META[mode].title;
+      document.getElementById("sectionTitle").textContent = `${MODE_META[mode].heading} in ${selectedArea}`;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      setMode("all");
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = PRODUCTS.filter(p => {
+        const matchMode = currentMode === "all" || p.mode === currentMode;
+        const matchText = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.unit.toLowerCase().includes(q);
+        return matchMode && matchText;
+      });
+
+      if (sort === "price-low") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-high") list.sort((a, b) => b.price - a.price);
+      if (sort === "discount") list.sort((a, b) => b.discount - a.discount);
+
+      document.getElementById("sectionTitle").textContent = `${MODE_META[currentMode].heading} in ${selectedArea}`;
+      document.getElementById("resultCount").textContent = `${list.length} items available`;
+
+      const grid = document.getElementById("productGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;color:var(--muted);padding:20px 0;">No groceries matched your search. Try another item or clear the filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const inCart = cart.find(c => c.id === p.id);
+        return `
+          <article class="product-card">
+            <div class="product-visual" style="background:${p.bg}">
+              <span class="discount-badge">${p.discount}% OFF</span>
+              <span>${p.emoji}</span>
+              <span class="eta-badge">⚡ ${p.eta}</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <span class="cat-tag">${p.category}</span>
+                <div class="product-title">${p.name}</div>
+                <div class="product-unit">${p.unit}</div>
+              </div>
+              <div class="product-foot">
+                <div class="price-block">
+                  <span class="price-now">Rs. ${p.price}</span>
+                  <span class="price-old">Rs. ${p.oldPrice}</span>
+                </div>
+                ${inCart ? `
+                  <div class="qty-ctrl">
+                    <button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">−</button>
+                    <span class="qty-val">${inCart.qty}</span>
+                    <button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
+                  </div>
+                ` : `
+                  <button type="button" class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, emoji: p.emoji, qty: 1 });
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      renderProducts();
+      renderCartDrawer();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const msg = document.getElementById("promoMsg");
+
+      if (!cart.length) {
+        discount = 0;
+        appliedCode = "";
+        msg.style.color = "var(--err)";
+        msg.textContent = "Add groceries to your cart first.";
+        renderCartDrawer();
+        return;
+      }
+
+      if (code === "GORILLA200" && subtotal >= 600) {
+        discount = 200;
+        appliedCode = code;
+        msg.style.color = "var(--brand-dark)";
+        msg.textContent = "GORILLA200 applied — Rs. 200 off!";
+      } else if (code === "GORILLA200") {
+        discount = 0;
+        appliedCode = "";
+        msg.style.color = "var(--citrus-dark)";
+        msg.textContent = "Add items worth Rs. 600+ to use GORILLA200.";
+      } else {
+        discount = 0;
+        appliedCode = "";
+        msg.style.color = "var(--err)";
+        msg.textContent = "Invalid code. Try GORILLA200.";
+      }
+      renderCartDrawer();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, c) => sum + c.qty, 0);
+      const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      if (subtotal < 600 && appliedCode === "GORILLA200") {
+        discount = 0;
+        appliedCode = "";
+      }
+      const delivery = cart.length ? DELIVERY_FEE : 0;
+      const total = Math.max(0, subtotal + delivery - discount);
+
+      document.getElementById("headerCartCount").textContent = count;
+      document.getElementById("floatCount").textContent = count;
+      document.getElementById("floatTotal").textContent = total;
+      document.getElementById("floatingCart").classList.toggle("show", count > 0);
+    }
+
+    function openCart() {
+      document.getElementById("formError").style.display = "none";
+      renderCartDrawer();
+      document.getElementById("cartBackdrop").classList.add("open");
+    }
+
+    function renderCartDrawer() {
+      const listEl = document.getElementById("cartItemsList");
+      const sumEl = document.getElementById("cartSummary");
+
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color:var(--muted);padding:12px 0;">Your cart is empty. Add fresh groceries to get started!</p>`;
+        sumEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-emoji">${c.emoji}</div>
+            <div>
+              <h4>${c.name}</h4>
+              <p>${c.unit} · Rs. ${c.price * c.qty}</p>
+            </div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="changeQty('${c.id}', -1)">−</button>
+            <span class="qty-val">${c.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty('${c.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const total = Math.max(0, subtotal + DELIVERY_FEE - discount);
+
+      sumEl.innerHTML = `
+        <div class="summary-line"><span>Subtotal</span><span>Rs. ${subtotal}</span></div>
+        <div class="summary-line"><span>Delivery Fee</span><span>Rs. ${DELIVERY_FEE}</span></div>
+        ${discount ? `<div class="summary-line" style="color:var(--brand-dark);font-weight:700;"><span>Promo (${appliedCode})</span><span>−Rs. ${discount}</span></div>` : ""}
+        <div class="summary-total"><span>Total</span><span>Rs. ${total}</span></div>
+      `;
+    }
+
+    function showFormError(msg) {
+      const errEl = document.getElementById("formError");
+      errEl.textContent = msg;
+      errEl.style.display = "block";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function placeOrder() {
+      if (!cart.length) {
+        showFormError("Please add at least one grocery item to your cart.");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      const digitsOnly = phone.replace(/\D/g, "");
+
+      if (!name) {
+        showFormError("Please enter your full name.");
+        document.getElementById("custName").focus();
+        return;
+      }
+      if (digitsOnly.length < 10) {
+        showFormError("Please enter a valid mobile number (e.g. 0300-1234567).");
+        document.getElementById("custPhone").focus();
+        return;
+      }
+      if (!address) {
+        showFormError("Please enter your complete house, street, or landmark address.");
+        document.getElementById("custAddress").focus();
+        return;
+      }
+
+      document.getElementById("formError").style.display = "none";
+      const pay = document.getElementById("paymentMethod").value;
+      const orderId = "GBM-" + Math.floor(100000 + Math.random() * 900000);
+
+      cart = [];
+      discount = 0;
+      appliedCode = "";
+      document.getElementById("promoInput").value = "";
+      document.getElementById("promoMsg").textContent = "";
+      updateCartUI();
+      renderProducts();
+      closeModal("cartBackdrop");
+
+      document.getElementById("trackOrderInfo").innerHTML = `
+        <strong>Order ${orderId}</strong> · ${escapeHtml(pay)}<br/>
+        <strong>Customer:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})<br/>
+        <strong>Drop-off:</strong> ${escapeHtml(address)}, ${escapeHtml(selectedArea)}
+        ${notes ? `<br/><strong>Note:</strong> ${escapeHtml(notes)}` : ""}
+      `;
+      document.querySelectorAll(".track-area").forEach(el => {
+        el.textContent = selectedArea;
+      });
+
+      ["step1", "step2", "step3", "step4"].forEach((id, i) => {
+        document.getElementById(id).classList.toggle("done", i === 0);
+      });
+
+      trackTimers.forEach(clearTimeout);
+      trackTimers = [
+        setTimeout(() => document.getElementById("step2").classList.add("done"), 1500),
+        setTimeout(() => document.getElementById("step3").classList.add("done"), 3200),
+        setTimeout(() => document.getElementById("step4").classList.add("done"), 5000)
+      ];
+
+      document.getElementById("trackBackdrop").classList.add("open");
+    }
+
+    function openAreaModal() {
+      renderAreaList();
+      document.getElementById("areaBackdrop").classList.add("open");
+    }
+
+    function renderAreaList() {
+      document.getElementById("areaList").innerHTML = AREAS.map(area => `
+        <button type="button" class="${area === selectedArea ? "active" : ""}" onclick="setArea('${area}')">${area}</button>
+      `).join("");
+    }
+
+    function setArea(area) {
+      selectedArea = area;
+      document.getElementById("currentAreaLabel").textContent = area;
+      renderAreaList();
+      renderProducts();
+      closeModal("areaBackdrop");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    init();
+  </script>
+</body>
+</html>
